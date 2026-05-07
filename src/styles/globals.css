@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #080808;
+  --bg-secondary: #0f0f0f;
+  --bg-card: #111116;
+  --purple-deep: #1a0533;
+  --purple-mid: #6c2bd9;
+  --purple-bright: #9b5de5;
+  --purple-glow: rgba(108, 43, 217, 0.35);
+  --accent-light: #c77dff;
+  --blur-glass: rgba(255,255,255,0.03);
+  --border-glass: rgba(255,255,255,0.07);
+  --border-purple: rgba(155, 93, 229, 0.3);
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  --text-muted: #555555;
+  --radius-card: 16px;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+pre, code {
+  font-family: var(--font-mono);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-card);
+  border-radius: 10px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--purple-mid);
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: var(--blur-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+}
+
+/* Hide cursor on desktop if custom cursor is active */
+@media (pointer: fine) {
+  /* .custom-cursor-active * {
+    cursor: none !important;
+  } */
+}
+
+/* Selection */
+::selection {
+  background: var(--purple-bright);
+  color: white;
+}
